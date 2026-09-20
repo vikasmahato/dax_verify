@@ -1,0 +1,53 @@
+id,measure_name,dax_formula
+1,Total Sales,Total Sales = SUM ( Sales[Amount] )
+2,Total Qty,Total Qty = SUM ( Sales[Quantity] )
+3,Avg Price,"Avg Price = DIVIDE ( SUM ( Sales[Amount] ), SUM ( Sales[Quantity] ) )"
+4,Distinct Customers,Distinct Customers = DISTINCTCOUNT ( Sales[CustomerKey] )
+5,Sales LY,"Sales LY = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )"
+6,Sales YTD,"Sales YTD = TOTALYTD ( [Total Sales], 'Date'[Date] )"
+7,Sales MTD,"Sales MTD = TOTALMTD ( [Total Sales], 'Date'[Date] )"
+8,Margin,Margin = [Total Sales] - [Total Cost]
+9,Margin Pct,"Margin Pct = DIVIDE ( [Margin], [Total Sales], 0 )"
+10,Total Cost,"Total Cost = SUMX ( Sales, Sales[Quantity] * RELATED ( Product[StandardCost] ) )"
+11,Bad Missing Paren,Bad Missing Paren = SUM ( Sales[Amount]
+12,Bad Unknown Func,Bad Unknown Func = SUMM ( Sales[Amount] )
+13,Running Total,"Running Total = CALCULATE ( [Total Sales], FILTER ( ALL ( 'Date' ), 'Date'[Date] <= MAX ( 'Date'[Date] ) ) )"
+14,Sales Rank,"Sales Rank = RANKX ( ALL ( Product[ProductName] ), [Total Sales],, DESC, DENSE )"
+15,Top 10 Products,"Top 10 Products = CALCULATE ( [Total Sales], TOPN ( 10, VALUES ( Product[ProductName] ), [Total Sales], DESC ) )"
+16,Sales Pct of Total,"Sales Pct of Total = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALLSELECTED ( Product ) ) )"
+17,Orders Count,Orders Count = COUNTROWS ( Sales )
+18,Max Order,"Max Order = MAXX ( VALUES ( Sales[OrderNumber] ), [Total Sales] )"
+19,Min Order,"Min Order = MINX ( VALUES ( Sales[OrderNumber] ), [Total Sales] )"
+20,Bad Empty Arg,"Bad Empty Arg = DIVIDE ( , SUM ( Sales[Amount] ) )"
+21,Sales 2024,"Sales 2024 = CALCULATE ( [Total Sales], 'Date'[Year] = 2024 )"
+22,Sales Growth,"Sales Growth = VAR CurrentSales = [Total Sales] VAR PrevSales = [Sales LY] RETURN DIVIDE ( CurrentSales - PrevSales, PrevSales )"
+23,Customer Flag,"Customer Flag = IF ( [Total Sales] > 10000, ""High"", ""Low"" )"
+24,Switch Band,"Switch Band = SWITCH ( TRUE (), [Total Sales] > 100000, ""A"", [Total Sales] > 50000, ""B"", ""C"" )"
+25,Date Table,"Date Table = CALENDAR ( DATE ( 2020, 1, 1 ), DATE ( 2026, 12, 31 ) )"
+26,Selected Year,"Selected Year = SELECTEDVALUE ( 'Date'[Year], ""All Years"" )"
+27,Has One Product,Has One Product = HASONEVALUE ( Product[ProductName] )
+28,Sales No Filter,"Sales No Filter = CALCULATE ( [Total Sales], REMOVEFILTERS ( Product ) )"
+29,Bad Trailing Comma,"Bad Trailing Comma = SUM ( Sales[Amount], )"
+30,Concat Products,"Concat Products = CONCATENATEX ( VALUES ( Product[ProductName] ), Product[ProductName], "", "" )"
+31,Avg Sales Per Day,"Avg Sales Per Day = AVERAGEX ( VALUES ( 'Date'[Date] ), [Total Sales] )"
+32,Open Orders,"Open Orders = CALCULATE ( COUNTROWS ( Sales ), Sales[Status] = ""Open"" )"
+33,Sales Last 30 Days,"Sales Last 30 Days = CALCULATE ( [Total Sales], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -30, DAY ) )"
+34,Cumulative Qty,"Cumulative Qty = CALCULATE ( [Total Qty], FILTER ( ALLSELECTED ( 'Date'[Date] ), 'Date'[Date] <= MAX ( 'Date'[Date] ) ) )"
+35,Bad Unclosed String,"Bad Unclosed String = IF ( Sales[Status] = ""Open, 1, 0 )"
+36,Product Count,Product Count = COUNTROWS ( VALUES ( Product[ProductKey] ) )
+37,Blank Check,"Blank Check = IF ( ISBLANK ( [Total Sales] ), 0, [Total Sales] )"
+38,Sales EUR,Sales EUR = [Total Sales] * 0.92
+39,First Sale Date,First Sale Date = MIN ( Sales[OrderDate] )
+40,Last Sale Date,Last Sale Date = MAX ( Sales[OrderDate] )
+41,Days Since Last Sale,"Days Since Last Sale = DATEDIFF ( [Last Sale Date], TODAY (), DAY )"
+42,Sales Table Filtered,"Sales Table Filtered = FILTER ( Sales, Sales[Amount] > 100 )"
+43,Union Sample,"Union Sample = UNION ( VALUES ( Product[Color] ), VALUES ( Product[Size] ) )"
+44,Bad Operator,Bad Operator = SUM ( Sales[Amount] ) ** 2
+45,Summarize Sales,"Summarize Sales = SUMMARIZECOLUMNS ( Product[Category], ""Sales"", [Total Sales] )"
+46,Related Category,Related Category = RELATED ( Product[Category] )
+47,Sales Share,"Sales Share = DIVIDE ( [Total Sales], CALCULATE ( [Total Sales], ALL ( Sales ) ) )"
+48,Median Amount,Median Amount = MEDIAN ( Sales[Amount] )
+49,Std Dev Amount,Std Dev Amount = STDEV.P ( Sales[Amount] )
+50,Bad Bracket,Bad Bracket = SUM ( Sales[Amount )
+51,Extra Row One,Extra Row One = COUNTROWS ( Customer )
+52,Extra Row Two,Extra Row Two = SUM ( Sales[Freight] )

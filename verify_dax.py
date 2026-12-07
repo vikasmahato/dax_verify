@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify DAX formulas from a CSV against the DAX Formatter service (api.daxformatter.com)."""
+"""Verify DAX formulas from a CSV against the DAX Formatter service."""
 
 import csv
 import json
